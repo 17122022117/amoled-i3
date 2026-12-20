@@ -1,0 +1,10 @@
+#!/bin/bash
+# Switch to workspace $1, or back_and_forth if already there
+target="$1"
+current=$(i3-msg -t get_workspaces | jq -r '.[] | select(.focused==true) | .num')
+
+if [ "$current" == "$target" ]; then
+    i3-msg workspace back_and_forth
+else
+    i3-msg workspace number "$target"
+fi

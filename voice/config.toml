@@ -1,0 +1,43 @@
+# Dictation. Tap Mod+x to start and again to stop; text is typed as you speak.
+# Held instead, the text appears on release (see bin/xdotool).
+# The overlay is drawn by Quickshell (~/.config/quickshell/popups/VoiceOverlay.qml).
+engine = "whisper"
+state_file = "auto"
+
+[hotkey]
+enabled = false            # i3 handles the key
+
+[audio]
+device = "default"
+sample_rate = 16000
+max_duration_secs = 300
+
+[audio.feedback]
+enabled = false
+
+[whisper]
+model = "@MODEL@"
+language = "en"
+streaming = true           # type while talking
+
+[streaming]
+interval_secs = 0.3        # raise this if your GPU is slow
+min_speech_rms = 0.002     # raise this if noise gets typed
+revision_mode = true       # fix the last few words as more context arrives
+
+[output]
+mode = "type"
+driver_order = ["xdotool", "xclip"]   # X11; falls back to the clipboard
+fallback_to_clipboard = true
+
+[output.notification]
+on_recording_start = false
+on_recording_stop = false
+on_transcription = false
+on_no_speech = false       # the overlay says so instead
+
+[osd]
+enabled = false            # voxtype's own overlay needs Wayland
+
+[tray]
+enabled = false            # the Quickshell bar has its own indicator

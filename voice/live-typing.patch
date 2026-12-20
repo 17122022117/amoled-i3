@@ -1,0 +1,299 @@
+--- a/src/transcribe/sliding_window.rs
++++ b/src/transcribe/sliding_window.rs
+@@ -245,6 +245,16 @@
+ impl SlidingWindowStreamingTranscriber {
+     /// Wrap `base` in the sliding-window streaming engine.
+     pub fn new(base: Arc<dyn Transcriber>, config: SlidingWindowConfig) -> Self {
++        // The first pass after loading compiles GPU pipelines, which takes
++        // seconds. Do it now rather than during the first dictation.
++        {
++            let base = Arc::clone(&base);
++            let len = config.sample_rate as usize * 2;
++            std::thread::spawn(move || {
++                let hum: Vec<f32> = (0..len).map(|i| (i as f32 * 0.08).sin() * 0.02).collect();
++                let _ = base.transcribe(&hum);
++            });
++        }
+         Self {
+             base,
+             config,
+@@ -436,6 +446,37 @@
+     }
+ }
+ 
++/// While a segment is still growing, keep what is on screen where the new pass
++/// has the same words and only punctuation or capitals differ, except in the
++/// last few words. The exact text is used once the segment ends.
++fn settle(shown: &str, target: &str) -> String {
++    const LOOSE_WORDS: usize = 6;
++    let norm = |w: &str| -> String {
++        w.chars()
++            .filter(|c| c.is_alphanumeric())
++            .flat_map(char::to_lowercase)
++            .collect()
++    };
++    let a: Vec<&str> = shown.split_whitespace().collect();
++    let b: Vec<&str> = target.split_whitespace().collect();
++    let same = a
++        .iter()
++        .zip(&b)
++        .take_while(|(x, y)| norm(x) == norm(y))
++        .count()
++        .min(a.len().saturating_sub(LOOSE_WORDS));
++    if same == 0 {
++        return target.to_string();
++    }
++    let words: Vec<&str> = a[..same].iter().chain(&b[same..]).copied().collect();
++    let lead = if target.starts_with(' ') { " " } else { "" };
++    format!("{lead}{}", words.join(" "))
++}
++
++fn common_chars(a: &str, b: &str) -> usize {
++    a.chars().zip(b.chars()).take_while(|(x, y)| x == y).count()
++}
++
+ /// Mutable per-session state for one `start_stream` call.
+ struct Session {
+     base: Arc<dyn Transcriber>,
+@@ -466,6 +507,16 @@
+     /// on a later tick. Empty and unused when `config.revision_mode` is
+     /// false. See the module doc's "Revision mode" section.
+     provisional_words: Vec<String>,
++
++    // Local patch, revision mode: the recording is cut into segments at
++    // pauses, and the text on screen for the current one follows the newest
++    // transcription exactly.
++    /// What is typed for the current segment, leading space included.
++    shown: String,
++    /// The previous pass, to confirm corrections that reach far back.
++    prev_target: String,
++    /// An earlier segment has been typed, so the next needs a space.
++    has_prior: bool,
+ }
+ 
+ impl Session {
+@@ -482,16 +533,132 @@
+             confirmed_words: Vec::new(),
+             last_delta_words: Vec::new(),
+             provisional_words: Vec::new(),
++            shown: String::new(),
++            prev_target: String::new(),
++            has_prior: false,
+         }
+     }
+ 
++    fn secs(&self, s: f32) -> usize {
++        (s * self.config.sample_rate as f32) as usize
++    }
++
++    fn target(&self, text: &str) -> String {
++        let text = text.trim_start_matches(['.', '\u{2026}', ' ']);
++        if self.has_prior && !text.is_empty() {
++            format!(" {text}")
++        } else {
++            text.to_string()
++        }
++    }
++
++    /// Turn what is on screen into `target`: backspace to the first
++    /// difference, then type the rest.
++    fn show(&mut self, target: String) -> Option<Delta> {
++        let keep = common_chars(&self.shown, &target);
++        let backspace = self.shown.chars().count() - keep;
++        let text: String = target.chars().skip(keep).collect();
++        self.shown = target;
++        match (backspace, text.is_empty()) {
++            (0, true) => None,
++            (0, false) => Some(Delta::Append(text)),
++            _ => Some(Delta::Replace { backspace, text }),
++        }
++    }
++
++    fn start_segment(&mut self, rest: Vec<f32>) {
++        self.has_prior |= !self.shown.is_empty();
++        self.shown.clear();
++        self.prev_target.clear();
++        self.buffer = rest;
++    }
++
++    fn revision_tick(&mut self) -> Result<Vec<Delta>, TranscribeError> {
++        let len = self.buffer.len();
++        let tail = self.secs(0.6);
++        let tail_rms = rms(&self.buffer[len.saturating_sub(tail)..]);
++
++        // Nothing said yet: don't let silence pile up in front of the speech
++        if self.shown.is_empty() && len > self.secs(2.0) && rms(&self.buffer) < self.config.min_speech_rms {
++            self.buffer.drain(..len - self.secs(0.5));
++            return Ok(Vec::new());
++        }
++
++        // No pause for a long time: cut at the quietest moment, before
++        // Whisper's 30 s limit
++        if len > self.secs(25.0) {
++            let win = self.secs(0.3);
++            let step = self.secs(0.05);
++            let mut best = (f32::MAX, len - win);
++            let mut at = len - self.secs(9.0);
++            while at + win < len - self.secs(1.0) {
++                let level = rms(&self.buffer[at..at + win]);
++                if level < best.0 {
++                    best = (level, at);
++                }
++                at += step;
++            }
++            let rest = self.buffer.split_off(best.1 + win / 2);
++            let first = self.transcribe_buffer()?.unwrap_or_default();
++            let first = self.target(&first);
++            self.buffer = rest;
++            let second = self.transcribe_buffer()?.unwrap_or_default();
++            let second = if second.is_empty() { second } else { format!(" {second}") };
++            let delta = self.show(format!("{first}{second}"));
++            let rest = std::mem::take(&mut self.buffer);
++            self.start_segment(rest);
++            self.shown = second.clone();
++            self.prev_target = second;
++            return Ok(delta.into_iter().collect());
++        }
++
++        let Some(text) = self.transcribe_buffer()? else {
++            return Ok(Vec::new());
++        };
++        let target = self.target(&text);
++        let exact = target.clone();
++        let target = settle(&self.shown, &target);
++
++        // A pause after enough context: this segment is final
++        if len > self.secs(12.0) && tail_rms < rms(&self.buffer) * 0.12 {
++            let delta = self.show(exact);
++            self.start_segment(Vec::new());
++            return Ok(delta.into_iter().collect());
++        }
++
++        // Rewriting far back is distracting, so it takes two passes that agree
++        let keep = common_chars(&self.shown, &target);
++        let far = self.shown.chars().count() - keep > 40;
++        let agreed = common_chars(&self.prev_target, &target) > keep;
++        self.prev_target = target.clone();
++        if far && !agreed {
++            return Ok(Vec::new());
++        }
++        Ok(self.show(target).into_iter().collect())
++    }
++
++    fn revision_flush(&mut self) -> Result<Option<Delta>, TranscribeError> {
++        // A short last word would otherwise be under the minimum length
++        let min = self.secs(self.config.min_audio_s + 0.1);
++        if !self.buffer.is_empty() && self.buffer.len() < min && rms(&self.buffer) > self.config.min_speech_rms * 2.0 {
++            self.buffer.resize(min, 0.0);
++        }
++        Ok(match self.transcribe_buffer()? {
++            Some(text) => {
++                let target = self.target(&text);
++                self.show(target)
++            }
++            None => None,
++        })
++    }
++
+     /// Append audio and trim once past `max_buffer_s` (enters sliding mode).
+     fn feed(&mut self, samples: &[f32]) {
+         self.buffer.extend_from_slice(samples);
+ 
+         let max_samples = (self.config.max_buffer_s * self.config.sample_rate as f32) as usize;
+         let mut dropped = 0usize;
+-        if self.buffer.len() > max_samples {
++        if !self.config.revision_mode && self.buffer.len() > max_samples {
+             dropped = self.buffer.len() - max_samples;
+             self.buffer.drain(..dropped);
+         }
+@@ -561,6 +728,9 @@
+     /// deltas (at most one per tick in the conservative gate; revision mode
+     /// also produces at most one, but it may be a correction).
+     fn on_tick(&mut self) -> Result<Vec<Delta>, TranscribeError> {
++        if self.config.revision_mode {
++            return self.revision_tick();
++        }
+         let Some(curr) = self.transcribe_buffer()? else {
+             return Ok(Vec::new());
+         };
+@@ -787,6 +957,9 @@
+     /// One last transcription at end-of-recording. Returns the remaining tail
+     /// delta (never cumulative text — the daemon already typed the partials).
+     fn final_flush(&mut self) -> Result<Option<Delta>, TranscribeError> {
++        if self.config.revision_mode {
++            return self.revision_flush();
++        }
+         let final_text = match self.transcribe_buffer()? {
+             Some(t) => t,
+             None => return Ok(None),
+--- a/src/output/streaming.rs
++++ b/src/output/streaming.rs
+@@ -476,6 +476,38 @@
+     /// corrections landed as literal concatenations ("Open blue button.
+     /// bubbles." instead of "Open blue bubbles.") because the wrong
+     /// tail was never actually removed.
++    /// Local patch: correct text typed live and keep it correctable.
++    /// `replace_and_commit` finalizes it, after which the next correction
++    /// has nothing left it may delete.
++    pub async fn revise_partial(
++        &mut self,
++        chain: &[Box<dyn TextOutput>],
++        backspace: usize,
++        text: &str,
++        pre_output_command: Option<&str>,
++        post_output_command: Option<&str>,
++    ) -> Result<(), OutputError> {
++        self.revise_history_raw(backspace);
++        let n = backspace
++            .min(self.partial.chars().count())
++            .min(self.typed_chars);
++        if n > 0 {
++            if emit_backspaces(n).await == 0 {
++                tracing::warn!("Streaming revise: could not backspace");
++            }
++            let left = self.partial.chars().count() - n;
++            self.partial = self.partial.chars().take(left).collect();
++            self.typed_chars -= n;
++        }
++        self.type_partial_delta(
++            chain,
++            text.to_string(),
++            pre_output_command,
++            post_output_command,
++        )
++        .await
++    }
++
+     pub fn replace_and_commit_silent(&mut self, backspace: usize, text: &str) {
+         self.revise_history_raw(backspace);
+         self.finalize_history_raw(text);
+--- a/src/daemon.rs
++++ b/src/daemon.rs
+@@ -2477,8 +2477,8 @@
+         self.end_external_session(state.is_recording()).await;
+ 
+         if state.is_streaming() {
+-            tracing::info!("Stopping streaming session; closing capture and disowning output");
+-            self.request_streaming_stop(audio_capture, streaming_chain, true)
++            tracing::info!("Stopping streaming session; closing capture");
++            self.request_streaming_stop(audio_capture, streaming_chain, false)
+                 .await;
+         } else if let State::Recording { model_override, .. } = &*state {
+             let model_override = model_override.clone();
+@@ -7843,15 +7843,10 @@
+                                     // Raw on purpose — see the Final arm.
+                                     s.replace_and_commit_silent(backspace, &text);
+                                 } else if let Some(chain) = streaming_chain.as_ref() {
+-                                    let profile = self.recording_profile();
+-                                    let vocabulary = profile
+-                                        .as_ref()
+-                                        .and_then(|name| self.profile_vocabularies.get(name));
+-                                    if let Err(e) = s.replace_and_commit(
++                                    if let Err(e) = s.revise_partial(
+                                         chain,
+                                         backspace,
+                                         &text,
+-                                        Some((&self.text_processor, vocabulary)),
+                                         self.config.output.pre_output_command.as_deref(),
+                                         self.config.output.post_output_command.as_deref(),
+                                     ).await {

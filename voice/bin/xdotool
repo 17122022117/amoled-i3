@@ -1,0 +1,6 @@
+#!/bin/sh
+# voxtype types through this. Wait until no modifier is held, or the text would
+# become i3 shortcuts. Remembers the window for the wtype stand-in.
+"$HOME/.config/quickshell/scripts/wait-keys-up.py" all
+/usr/bin/xdotool getactivewindow > "$XDG_RUNTIME_DIR/voxtype/typed-into" 2>/dev/null
+exec /usr/bin/xdotool "$@"

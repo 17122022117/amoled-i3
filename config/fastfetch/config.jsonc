@@ -1,0 +1,37 @@
+// AMOLED monochrome, matches ~/.config/quickshell/Theme.qml
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "source": "arch",
+    "color": { "1": "1;38;2;255;255;255", "2": "38;2;122;122;122" },
+    "padding": { "top": 1, "left": 2, "right": 4 }
+  },
+  "display": {
+    "separator": "  ",
+    "disableLinewrap": true,
+    "key": { "width": 14 },
+    "color": { "keys": "38;2;122;122;122", "title": "1;38;2;255;255;255", "output": "38;2;230;230;230", "separator": "38;2;64;64;64" },
+    "percent": { "type": ["num"], "color": { "green": "38;2;255;255;255", "yellow": "38;2;176;176;176", "red": "38;2;255;77;77" } }
+  },
+  "modules": [
+    "break",
+    { "type": "title", "format": "{user-name}@{host-name}" },
+    { "type": "separator", "string": "─", "outputColor": "38;2;64;64;64" },
+    { "type": "os", "key": "󰣇 OS" },
+    { "type": "kernel", "key": "󰌽 Kernel" },
+    { "type": "uptime", "key": "󰅐 Uptime" },
+    { "type": "packages", "key": "󰏖 Packages" },
+    { "type": "shell", "key": "󰆍 Shell" },
+    { "type": "terminal", "key": "󰞷 Terminal" },
+    { "type": "wm", "key": "󰨇 WM" },
+    { "type": "display", "key": "󰍹 Display" },
+    "break",
+    { "type": "cpu", "key": "󰻠 CPU" },
+    { "type": "gpu", "key": "󰢮 GPU" },
+    { "type": "memory", "key": "󰍛 Memory" },
+    { "type": "swap", "key": "󰓡 Swap" },
+    { "type": "disk", "key": "󰋊 Disk", "folders": "/" },
+    "break",
+    { "type": "custom", "format": "{#38;2;255;77;77}●  {#38;2;255;255;255}●  {#38;2;200;200;200}●  {#38;2;122;122;122}●  {#38;2;64;64;64}●  {#38;2;31;31;31}●" }
+  ]
+}

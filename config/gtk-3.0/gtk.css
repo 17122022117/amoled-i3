@@ -1,0 +1,48 @@
+/* AMOLED overrides, matches ~/.config/quickshell/Theme.qml */
+@define-color theme_bg_color #000000;
+@define-color theme_base_color #000000;
+@define-color theme_fg_color #ffffff;
+@define-color theme_text_color #ffffff;
+@define-color theme_selected_bg_color #333333;
+@define-color theme_selected_fg_color #ffffff;
+@define-color borders #1f1f1f;
+@define-color window_bg_color #000000;
+@define-color window_fg_color #ffffff;
+@define-color view_bg_color #000000;
+@define-color view_fg_color #ffffff;
+@define-color headerbar_bg_color #000000;
+@define-color headerbar_fg_color #ffffff;
+@define-color headerbar_backdrop_color #000000;
+@define-color sidebar_bg_color #050505;
+@define-color sidebar_backdrop_color #050505;
+@define-color secondary_sidebar_bg_color #050505;
+@define-color card_bg_color #0a0a0a;
+@define-color popover_bg_color #0a0a0a;
+@define-color dialog_bg_color #0a0a0a;
+@define-color accent_bg_color #ffffff;
+@define-color accent_fg_color #000000;
+@define-color accent_color #ffffff;
+window, window.background, .background, dialog, notebook > stack, viewport, scrolledwindow,
+textview text, iconview, treeview.view, list, listview, columnview, .view { background-color: #000000; }
+headerbar, .titlebar, menubar, toolbar, .toolbar, statusbar, actionbar > revealer > box, searchbar > revealer > box,
+notebook > header { background-color: #000000; background-image: none; border-color: #1f1f1f; box-shadow: none; }
+.sidebar, placessidebar, .sidebar .view, .sidebar list { background-color: #050505; }
+button { background-color: #0f0f0f; background-image: none; border-color: #262626; box-shadow: none; text-shadow: none; color: #ffffff; }
+button:hover { background-color: #1f1f1f; }
+button:checked, button:active { background-color: #333333; }
+button:disabled { background-color: #080808; color: #5a5a5a; }
+button.flat:not(:hover):not(:checked), headerbar button.titlebutton:not(:hover) { background-color: transparent; border-color: transparent; }
+entry, spinbutton, spinbutton:not(.vertical) { background-color: #0a0a0a; background-image: none; border-color: #262626; box-shadow: none; color: #ffffff; }
+entry:focus, entry:focus-within { border-color: #7a7a7a; }
+menu, .menu, .context-menu, popover.background, popover > contents, tooltip.background { background-color: #0a0a0a; background-image: none; border-color: #262626; }
+menuitem:hover, modelbutton:hover { background-color: #262626; color: #ffffff; }
+selection, *:selected, .view:selected, treeview.view:selected, iconview:selected, row:selected { background-color: #333333; color: #ffffff; }
+notebook > header tab { background-color: transparent; background-image: none; }
+notebook > header tab:checked { background-color: #0f0f0f; box-shadow: inset 0 -2px #ffffff; }
+scale highlight, progressbar progress, levelbar block.filled { background-color: #ffffff; background-image: none; border-color: #ffffff; }
+scale trough, progressbar trough { background-color: #262626; background-image: none; border-color: #262626; }
+check:checked, radio:checked { background-color: #ffffff; background-image: none; border-color: #ffffff; color: #000000; }
+switch:checked { background-color: #b0b0b0; background-image: none; border-color: #b0b0b0; }
+scrollbar, scrollbar trough { background-color: #000000; border-color: #000000; }
+separator, paned > separator { background-color: #1f1f1f; background-image: none; }
+treeview.view header button { background-color: #050505; border-color: #1f1f1f; }

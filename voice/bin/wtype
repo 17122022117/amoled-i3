@@ -1,0 +1,7 @@
+#!/bin/sh
+# Stand-in for the Wayland tool: voxtype only calls it as "wtype -k BackSpace ..."
+# to take back text it typed. Refuses if another window is focused by now.
+for a; do case $a in -k|BackSpace) ;; *) exit 1;; esac; done
+"$HOME/.config/quickshell/scripts/wait-keys-up.py" all
+[ "$(/usr/bin/xdotool getactivewindow)" = "$(cat "$XDG_RUNTIME_DIR/voxtype/typed-into")" ] || exit 1
+exec /usr/bin/xdotool key --clearmodifiers --delay 4 $(printf '%s\n' "$@" | grep -x BackSpace)

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Matches ~/.config/quickshell/Theme.qml and alacritty -->
+<style-scheme id="amoled" name="AMOLED" version="1.0">
+  <description>Pure black</description>
+  <style name="text" foreground="#e6e6e6" background="#000000"/>
+  <style name="selection" foreground="#ffffff" background="#333333"/>
+  <style name="selection-unfocused" foreground="#ffffff" background="#262626"/>
+  <style name="cursor" foreground="#ffffff"/>
+  <style name="secondary-cursor" foreground="#7a7a7a"/>
+  <style name="current-line" background="#0d0d0d"/>
+  <style name="line-numbers" foreground="#4a4a4a" background="#000000"/>
+  <style name="current-line-number" foreground="#ffffff" background="#0d0d0d"/>
+  <style name="right-margin" foreground="#1f1f1f" background="#1f1f1f"/>
+  <style name="draw-spaces" foreground="#333333"/>
+  <style name="background-pattern" background="#0a0a0a"/>
+  <style name="bracket-match" foreground="#ffffff" background="#404040" bold="true"/>
+  <style name="bracket-mismatch" foreground="#000000" background="#ff4d4d"/>
+  <style name="search-match" foreground="#000000" background="#d0d0d0"/>
+  <style name="def:comment" foreground="#666666" italic="true"/>
+  <style name="def:string" foreground="#98c379"/>
+  <style name="def:special-char" foreground="#7dcfcf"/>
+  <style name="def:constant" foreground="#e5c07b"/>
+  <style name="def:number" foreground="#e5c07b"/>
+  <style name="def:keyword" foreground="#ffffff" bold="true"/>
+  <style name="def:statement" foreground="#ffffff" bold="true"/>
+  <style name="def:type" foreground="#7aa2f7"/>
+  <style name="def:identifier" foreground="#d0d0d0"/>
+  <style name="def:function" foreground="#7aa2f7"/>
+  <style name="def:builtin" foreground="#7dcfcf"/>
+  <style name="def:preprocessor" foreground="#bb9af7"/>
+  <style name="def:error" foreground="#ff4d4d" underline="error"/>
+  <style name="def:warning" foreground="#ffd98a"/>
+  <style name="def:note" foreground="#ffffff" bold="true"/>
+  <style name="def:heading" foreground="#ffffff" bold="true"/>
+  <style name="def:link-text" foreground="#7aa2f7" underline="single"/>
+  <style name="diff:added-line" foreground="#98c379"/>
+  <style name="diff:removed-line" foreground="#e06c75"/>
+</style-scheme>

@@ -1,0 +1,24 @@
+configuration {
+    /* "combi" merges the results of drun (desktop apps) and run (shell
+       commands) into a single filterable list. Only "combi" is listed
+       in modi (not drun/run separately) so rofi has nothing to switch
+       between and hides the mode-switcher tabs at the bottom. */
+    modi: "combi";
+    combi-modi: "drun,run";
+
+    /* keep results from both modes visually mixed rather than grouped */
+    combi-hide-mode-prefix: false;
+
+    show-icons: true;
+    drun-display-format: "{name}";
+    display-drun: "";
+    display-run: "run";
+    display-combi: "";
+
+    disable-history: false;
+    sidebar-mode: false;
+
+    font: "InputMono Nerd Font 11";
+}
+
+@theme "~/.config/rofi/themes/amoled.rasi"
