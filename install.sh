@@ -42,6 +42,17 @@ echo 'color_theme = "amoled"' >> "$CONF/btop/btop.conf"
 track "$CONF/qt6ct/qt6ct.conf"
 printf '[Appearance]\ncolor_scheme_path=%s/qt6ct/colors/amoled.conf\ncustom_palette=true\nstyle=Fusion\n' "$CONF" > "$CONF/qt6ct/qt6ct.conf"
 
+OSH_DIR=${OSH:-$HOME/.oh-my-bash}
+if [ -d "$OSH_DIR" ] && [ -f "$HOME/.bashrc" ]; then
+    put config/oh-my-bash/amoled.theme.sh "${OSH_CUSTOM:-$OSH_DIR/custom}/themes/amoled/amoled.theme.sh"
+    track "$HOME/.bashrc"
+    sed -i 's/^OSH_THEME=.*/OSH_THEME="amoled"/' "$HOME/.bashrc"
+    # The update prompt blocks login on a tty until answered, so i3 never starts
+    sed -i 's/^# *DISABLE_AUTO_UPDATE=.*/DISABLE_AUTO_UPDATE="true"/' "$HOME/.bashrc"
+    grep -q '^DISABLE_AUTO_UPDATE=' "$HOME/.bashrc" ||
+        sed -i '0,/^source .*oh-my-bash\.sh/s//DISABLE_AUTO_UPDATE="true"\n&/' "$HOME/.bashrc"
+fi
+
 if gsettings list-schemas 2>/dev/null | grep -q '^org.xfce.mousepad.preferences.view$'; then
     gsettings set org.xfce.mousepad.preferences.view color-scheme amoled
 fi
