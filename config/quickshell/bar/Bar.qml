@@ -138,15 +138,19 @@ PanelWindow {
         }
         Island {
             visible: Vm.present
-            pad: 8
+            pad: 9
             clickable: true
             onClicked: Vm.open()
             onRightClicked: Vm.stop()
-            Icon {
+            // Drawn, not a font glyph, so it is sharp and exactly centered
+            Grid {
                 id: win
-                text: Theme.icon.windows
-                height: parent.height
-                color: Vm.armed ? Theme.urgent : Vm.on || Vm.busy ? Theme.text : Theme.dim
+                anchors.verticalCenter: parent.verticalCenter
+                columns: 2; spacing: 2
+                Repeater {
+                    model: 4
+                    Rectangle { width: 6; height: 6; color: Vm.armed ? Theme.urgent : Vm.on || Vm.busy ? Theme.text : Theme.dim }
+                }
                 SequentialAnimation on opacity {
                     running: Vm.busy
                     loops: Animation.Infinite

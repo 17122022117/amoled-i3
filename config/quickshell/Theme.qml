@@ -33,7 +33,7 @@ Singleton {
             cpu: 0xF0EE0, ram: 0xF035B, gpu: 0xF08AE, disk: 0xF02CA, temp: 0xF050F,
             down: 0xF0045, up: 0xF005D, net: 0xF0200, pkg: 0xF03D3, pc: 0xF0379, clip: 0xF0147,
             record: 0xF044A, close: 0xF0156, bt: 0xF00AF, btOff: 0xF00B2, btOn: 0xF00B1, netOff: 0xF0202, vpn: 0xF0582,
-            wifi0: 0xF092F, wifi1: 0xF091F, wifi2: 0xF0922, wifi3: 0xF0925, wifi4: 0xF0928, rgb: 0xF03D8, left: 0xF0141, right: 0xF0142, check: 0xF012C, clear: 0xF05E9, windows: 0xF05B3
+            wifi0: 0xF092F, wifi1: 0xF091F, wifi2: 0xF0922, wifi3: 0xF0925, wifi4: 0xF0928, rgb: 0xF03D8, left: 0xF0141, right: 0xF0142, check: 0xF012C, clear: 0xF05E9
         }
         const out = {}
         for (const k in c) out[k] = String.fromCodePoint(c[k])
