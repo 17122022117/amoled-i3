@@ -12,6 +12,7 @@ Rectangle {
     signal clicked()
     signal scrolled(int step)
     signal middleClicked()
+    signal rightClicked()
     implicitHeight: Theme.barHeight
     implicitWidth: row.implicitWidth + pad * 2
     radius: height / 2
@@ -24,9 +25,9 @@ Rectangle {
         anchors.fill: parent
         enabled: root.clickable
         hoverEnabled: true
-        acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+        acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
         cursorShape: root.clickable ? Qt.PointingHandCursor : Qt.ArrowCursor
-        onClicked: e => e.button === Qt.MiddleButton ? root.middleClicked() : root.clicked()
+        onClicked: e => e.button === Qt.MiddleButton ? root.middleClicked() : e.button === Qt.RightButton ? root.rightClicked() : root.clicked()
         onWheel: w => root.scrolled(w.angleDelta.y > 0 ? 1 : -1)
     }
     Row { id: row; anchors.centerIn: parent; height: parent.height; spacing: 8 }

@@ -137,6 +137,26 @@ PanelWindow {
             }
         }
         Island {
+            visible: Vm.present
+            pad: 8
+            clickable: true
+            onClicked: Vm.open()
+            onRightClicked: Vm.stop()
+            Icon {
+                id: win
+                text: Theme.icon.windows
+                height: parent.height
+                color: Vm.armed ? Theme.urgent : Vm.on || Vm.busy ? Theme.text : Theme.dim
+                SequentialAnimation on opacity {
+                    running: Vm.busy
+                    loops: Animation.Infinite
+                    onStopped: win.opacity = 1
+                    NumberAnimation { to: 0.25; duration: 700; easing.type: Easing.InOutSine }
+                    NumberAnimation { to: 1; duration: 700; easing.type: Easing.InOutSine }
+                }
+            }
+        }
+        Island {
             clickable: true
             active: Ui.open === "media"
             onClicked: Ui.toggle("media")

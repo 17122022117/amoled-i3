@@ -63,6 +63,7 @@ Other languages: change `language` in `~/.config/voxtype/config.toml`, and don't
 - Themed: Quickshell, i3, rofi, alacritty, btop, fastfetch, Mousepad, GTK and Qt apps
 - For Qt apps, add `export QT_QPA_PLATFORMTHEME=qt6ct` to `~/.xprofile` or `~/.xinitrc`
 - GPU stats in the dashboard need an NVIDIA card
+- Windows VM button: shows up if libvirt has a VM named `win11` (change it in `~/.config/quickshell/services/Vm.qml`). Click to start it and open [Looking Glass](https://looking-glass.io), right-click twice to shut it down. The VM and `looking-glass-client` are not set up by this repo
 - The tray shows only modern tray icons. For the network icon, start `nm-applet --indicator`
 - If an app's tray icon is missing, start it with `~/.config/quickshell/scripts/after-tray.sh <app>`
 - Wallpaper: [wallhaven po55pp](https://wallhaven.cc/w/po55pp)
