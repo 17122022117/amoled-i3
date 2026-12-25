@@ -22,11 +22,12 @@
 @define-color accent_bg_color #ffffff;
 @define-color accent_fg_color #000000;
 @define-color accent_color #ffffff;
+/* Text colors are explicit because GTK4 can fall back to its light variant even with GTK_THEME=Adwaita:dark */
 window, window.background, .background, dialog, notebook > stack, viewport, scrolledwindow,
-textview text, iconview, treeview.view, list, listview, columnview, .view { background-color: #000000; }
+textview text, iconview, treeview.view, list, listview, columnview, .view { background-color: #000000; color: #ffffff; }
 headerbar, .titlebar, menubar, toolbar, .toolbar, statusbar, actionbar > revealer > box, searchbar > revealer > box,
-notebook > header { background-color: #000000; background-image: none; border-color: #1f1f1f; box-shadow: none; }
-.sidebar, placessidebar, .sidebar .view, .sidebar list { background-color: #050505; }
+notebook > header { background-color: #000000; color: #ffffff; background-image: none; border-color: #1f1f1f; box-shadow: none; }
+.sidebar, placessidebar, .sidebar .view, .sidebar list { background-color: #050505; color: #ffffff; }
 button { background-color: #0f0f0f; background-image: none; border-color: #262626; box-shadow: none; text-shadow: none; color: #ffffff; }
 button:hover { background-color: #1f1f1f; }
 button:checked, button:active { background-color: #333333; }
@@ -34,7 +35,7 @@ button:disabled { background-color: #080808; color: #5a5a5a; }
 button.flat:not(:hover):not(:checked), headerbar button.titlebutton:not(:hover) { background-color: transparent; border-color: transparent; }
 entry, spinbutton, spinbutton:not(.vertical) { background-color: #0a0a0a; background-image: none; border-color: #262626; box-shadow: none; color: #ffffff; }
 entry:focus, entry:focus-within { border-color: #7a7a7a; }
-menu, .menu, .context-menu, popover.background, popover > contents, tooltip.background { background-color: #0a0a0a; background-image: none; border-color: #262626; }
+menu, .menu, .context-menu, popover.background, popover > contents, tooltip.background { background-color: #0a0a0a; color: #ffffff; background-image: none; border-color: #262626; }
 menuitem:hover, modelbutton:hover { background-color: #262626; color: #ffffff; }
 selection, *:selected, .view:selected, treeview.view:selected, iconview:selected, row:selected { background-color: #333333; color: #ffffff; }
 notebook > header tab { background-color: transparent; background-image: none; }
