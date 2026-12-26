@@ -98,7 +98,7 @@ PanelWindow {
         }
         Island {
             visible: tray.count > 0
-            spacing: 10
+            spacing: 12
             Repeater {
                 id: tray
                 model: SystemTray.items
@@ -107,18 +107,20 @@ PanelWindow {
                     required property var modelData
                     readonly property string glyph: TrayIcons.glyph(modelData)
                     anchors.verticalCenter: parent.verticalCenter
-                    implicitWidth: 16; implicitHeight: 16
-                    Icon { anchors.centerIn: parent; visible: item.glyph !== ""; text: item.glyph; color: TrayIcons.dim(item.modelData) ? Theme.dim : Theme.text }
+                    // Glyphs overflow their advance by different amounts: size the slot to what is drawn
+                    implicitWidth: glyph !== "" ? Math.round(ink.tightBoundingRect.width) : 16; implicitHeight: 16
+                    TextMetrics { id: ink; font: glyphIcon.font; text: item.glyph }
+                    Icon { id: glyphIcon; x: -Math.round(ink.tightBoundingRect.x); anchors.verticalCenter: parent.verticalCenter; visible: item.glyph !== ""; text: item.glyph; color: TrayIcons.dim(item.modelData) ? Theme.dim : Theme.text }
                     IconImage { anchors.fill: parent; visible: item.glyph === ""; source: item.glyph === "" ? item.modelData.icon : "" }
                     MouseArea {
-                        anchors.fill: parent; anchors.margins: -4
+                        anchors.fill: parent; anchors.margins: -6
                         cursorShape: Qt.PointingHandCursor
                         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
                         onClicked: e => {
                             const m = item.modelData
                             if (e.button === Qt.MiddleButton) m.secondaryActivate()
                             else if (e.button === Qt.LeftButton && !m.onlyMenu) m.activate()
-                            else if (m.hasMenu) Ui.showTray(m, item.mapToItem(null, 8, 0).x)
+                            else if (m.hasMenu) Ui.showTray(m, item.mapToItem(null, item.width / 2, 0).x)
                         }
                         onWheel: w => item.modelData.scroll(w.angleDelta.y, false)
                     }
