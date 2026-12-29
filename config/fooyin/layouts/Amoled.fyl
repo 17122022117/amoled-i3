@@ -1,0 +1,100 @@
+{
+  "Name": "Amoled",
+  "Widgets": [
+    {
+      "SplitterVertical": {
+        "Locked": [
+          false,
+          true,
+          true
+        ],
+        "State": "AAAA/wAAAAEAAAADAAACgAAAADgAAAAoAP////8BAAAAAgA=",
+        "Widgets": [
+          {
+            "SplitterHorizontal": {
+              "Locked": [
+                true,
+                false
+              ],
+              "State": "AAAA/wAAAAEAAAACAAAA+gAAA4QA/////wEAAAABAA==",
+              "Widgets": [
+                {
+                  "SplitterVertical": {
+                    "Locked": [
+                      false,
+                      true
+                    ],
+                    "State": "AAAA/wAAAAEAAAACAAABkAAAAPoA/////wEAAAACAA==",
+                    "Widgets": [
+                      {
+                        "PlaylistOrganiser": {
+                          "DoubleClickAction": 2
+                        }
+                      },
+                      {
+                        "ArtworkPanel": {}
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Playlist": {
+                    "SingleMode": false,
+                    "Columns": "8|1|2|5|7:130",
+                    "HeaderState": "AAAAZXjaY2BgYGVgYEjBgkHiIMAIxExAzAzELCBx+42vW+V2BL6xv85lW7D4Opf9WRBpW2h/bkcgSMZ+50wQmAXSyPD/////AAbpGmg="
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "WaveBar": {
+              "ShowLabels": true,
+              "ShowCursor": false,
+              "BarWidth": 2,
+              "BarGap": 2,
+              "Mode": 1,
+              "Downmix": 2,
+              "NormaliseToPeak": true,
+              "SupersampleFactor": 1,
+              "UseCustomColours": true,
+              "MaxUnplayedColour": "#ff3a3a3a",
+              "MaxPlayedColour": "#ffffffff",
+              "MaxBorderColour": "#00000000",
+              "MinUnplayedColour": "#ff3a3a3a",
+              "MinPlayedColour": "#ffffffff",
+              "MinBorderColour": "#00000000"
+            }
+          },
+          {
+            "SplitterHorizontal": {
+              "Locked": [
+                true,
+                false,
+                true,
+                true
+              ],
+              "State": "AAAA/wAAAAEAAAAEAAAAggAAArwAAAA8AAAAeAD/////AQAAAAEA",
+              "Widgets": [
+                {
+                  "PlayerControls": {
+                    "ShowStop": false
+                  }
+                },
+                {
+                  "StatusBar": {}
+                },
+                {
+                  "PlaylistControls": {}
+                },
+                {
+                  "VolumeControls": {}
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

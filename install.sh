@@ -42,6 +42,13 @@ echo 'color_theme = "amoled"' >> "$CONF/btop/btop.conf"
 track "$CONF/qt6ct/qt6ct.conf"
 printf '[Appearance]\ncolor_scheme_path=%s/qt6ct/colors/amoled.conf\ncustom_palette=true\nstyle=Fusion\n' "$CONF" > "$CONF/qt6ct/qt6ct.conf"
 
+if command -v fooyin >/dev/null; then
+    track "$CONF/fooyin/fooyin.conf"
+    track "$CONF/fooyin/layouts/Amoled.fyl"
+    track "${XDG_STATE_HOME:-$HOME/.local/state}/fooyin/fooyin.state"
+    python3 scripts/fooyin.py || true
+fi
+
 OSH_DIR=${OSH:-$HOME/.oh-my-bash}
 if [ -d "$OSH_DIR" ] && [ -f "$HOME/.bashrc" ]; then
     put config/oh-my-bash/amoled.theme.sh "${OSH_CUSTOM:-$OSH_DIR/custom}/themes/amoled/amoled.theme.sh"

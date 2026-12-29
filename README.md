@@ -57,10 +57,21 @@ This builds [voxtype](https://github.com/peteonrails/voxtype) 1.3.2 with a [patc
 
 Other languages: change `language` in `~/.config/voxtype/config.toml`, and don't use an `.en` model.
 
+## Music
+
+[fooyin](https://www.fooyin.org) is a player in the style of foobar2000. Close it, then give the script the folders you want as playlists:
+
+```sh
+sudo pacman -S fooyin
+./scripts/fooyin.py ~/Music/rock ~/Music/jazz
+```
+
+Each folder, with its subfolders, becomes a playlist that updates itself when files are added or deleted. Run it again to add more folders. Without folders it only applies the theme.
+
 ## Notes
 
 - Colors, font and monitor: `~/.config/quickshell/Theme.qml`
-- Themed: Quickshell, i3, rofi, alacritty, btop, fastfetch, Mousepad, GTK and Qt apps
+- Themed: Quickshell, i3, rofi, alacritty, btop, fastfetch, Mousepad, fooyin, GTK and Qt apps
 - For Qt apps, add `export QT_QPA_PLATFORMTHEME=qt6ct` to `~/.xprofile` or `~/.xinitrc`
 - GPU stats in the dashboard need an NVIDIA card
 - The tray shows only modern tray icons. For the network icon, start `nm-applet --indicator`
