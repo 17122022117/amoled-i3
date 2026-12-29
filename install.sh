@@ -24,7 +24,7 @@ find_i3_config
 say "Copying configs"
 put config/quickshell "$CONF/quickshell"
 for f in rofi/config.rasi rofi/themes/amoled.rasi alacritty/alacritty.toml btop/themes/amoled.theme \
-         fastfetch/config.jsonc gtk-3.0/gtk.css gtk-3.0/settings.ini gtk-4.0/gtk.css gtk-4.0/settings.ini \
+         fastfetch/config.jsonc onefetch/config.jsonc gtk-3.0/gtk.css gtk-3.0/settings.ini gtk-4.0/gtk.css gtk-4.0/settings.ini \
          qt6ct/colors/amoled.conf; do
     put "config/$f" "$CONF/$f"
 done
@@ -52,6 +52,7 @@ fi
 OSH_DIR=${OSH:-$HOME/.oh-my-bash}
 if [ -d "$OSH_DIR" ] && [ -f "$HOME/.bashrc" ]; then
     put config/oh-my-bash/amoled.theme.sh "${OSH_CUSTOM:-$OSH_DIR/custom}/themes/amoled/amoled.theme.sh"
+    put config/oh-my-bash/amoled.sh "${OSH_CUSTOM:-$OSH_DIR/custom}/amoled.sh"
     track "$HOME/.bashrc"
     sed -i 's/^OSH_THEME=.*/OSH_THEME="amoled"/' "$HOME/.bashrc"
     # The update prompt blocks login on a tty until answered, so i3 never starts

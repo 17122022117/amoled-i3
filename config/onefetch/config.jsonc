@@ -1,0 +1,8 @@
+// AMOLED monochrome, matches ~/.config/fastfetch/config.jsonc
+{
+  "text-colors": [15, 8, 8, 8, 8, 7],    // title, ~, underline, key, separator, value
+  "ascii-colors": [15, 8, 7, 8, 15, 7],
+  "true-color": "never",
+  "nerd-fonts": true,
+  "no-color-blocks": true
+}

@@ -71,7 +71,7 @@ Each folder, with its subfolders, becomes a playlist that updates itself when fi
 ## Notes
 
 - Colors, font and monitor: `~/.config/quickshell/Theme.qml`
-- Themed: Quickshell, i3, rofi, alacritty, btop, fastfetch, Mousepad, fooyin, GTK and Qt apps
+- Themed: Quickshell, i3, rofi, alacritty, btop, fastfetch, onefetch, Mousepad, fooyin, GTK and Qt apps
 - For Qt apps, add `export QT_QPA_PLATFORMTHEME=qt6ct` to `~/.xprofile` or `~/.xinitrc`
 - GPU stats in the dashboard need an NVIDIA card
 - The tray shows only modern tray icons. For the network icon, start `nm-applet --indicator`
