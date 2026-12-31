@@ -28,6 +28,8 @@ for f in rofi/config.rasi rofi/themes/amoled.rasi alacritty/alacritty.toml btop/
          qt6ct/colors/amoled.conf; do
     put "config/$f" "$CONF/$f"
 done
+put config/picom/picom.conf "$CONF/picom.conf"
+put config/picom/i3-drag.glsl "$CONF/picom/i3-drag.glsl"
 DATA=${XDG_DATA_HOME:-$HOME/.local/share}
 put config/share/gtksourceview-4/styles/amoled.xml "$DATA/gtksourceview-4/styles/amoled.xml"
 
