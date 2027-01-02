@@ -1,0 +1,281 @@
+/**
+ * @name Amoled
+ * @description Pure black and white, matches ~/.config/quickshell/Theme.qml
+ * @author 17122022117
+ * @version 1.3.0
+ * @source https://github.com/17122022117/amoled-i3
+ * @mode dark
+ * @backdrop transparent
+ * @param tint number 0.6 0..1 Window tint (lower shows more wallpaper)
+ * @param dots number 1 0..2 Dot brightness
+ * @param waves number 1 0..2 Wave brightness
+ * @param speed number 1 0..3 Wave speed
+ */
+
+/* For Discord Phoenix with Sunbird. The Font Changer plugin wins over these two. */
+@font-face { font-family: "gg sans"; src: local("InputMono Nerd Font"); }
+@font-face { font-family: "gg sans mono"; src: local("InputMono Nerd Font"); }
+
+:root {
+  /* Sunbird expands these into most of Discord's own colors */
+  --bg-tertiary: #00000000;
+  --bg-secondary: #00000000;
+  --bg-primary: #00000000;
+  --bg-elevated: #0a0a0a;
+  --accent-color: #ffffff;
+  --text-normal: #ffffff;
+  --text-muted: #9a9a9a;      /* lighter than the rice's #7a7a7a: it sits on glass */
+  --ui-border-color: #1f1f1f;
+
+  /* Surfaces */
+  --app-frame-background: #00000000;
+  --app-frame-border: #00000000;
+  --background-surface-high: #0a0a0a;
+  --background-surface-higher: #0a0a0a;
+  --background-surface-highest: #1a1a1a;
+  --background-mod-muted: #0a0a0a;
+  --background-mod-subtle: #ffffff14;
+  --background-mod-normal: #ffffff1f;
+  --background-mod-strong: #ffffff2e;
+  --guild-folder-background: #00000000;
+  --background-code: #0a0a0a;
+  --background-secondary-alt: #00000000;
+  --background-brand: #333333;      /* Discord draws white on it */
+  --modal-background: #0a0a0a;
+  --modal-footer-background: #0a0a0a;
+  --card-background-default: #0a0a0a;
+  --card-border-default: #1f1f1f;
+  --card-secondary-background-default: #0a0a0a;
+  --card-secondary-background-active: #1a1a1a;
+  --embed-background: #0a0a0a;
+  --embed-background-alternate: #0a0a0a;
+  --chat-background-default: #00000000;
+  --chat-input-container-background: #0a0a0a;
+  --channeltextarea-background: #0a0a0a;
+  --channel-text-area-placeholder: #9a9a9a;
+  --border-strong: #333333;
+  --border-muted: #1f1f1f;
+  --border-focus: #7a7a7a;
+
+  /* Text and icons */
+  --text-strong: #ffffff;
+  --text-subtle: #b8b8b8;
+  --text-link: #b0b0b0;
+  --icon-subtle: #b8b8b8;
+  --channel-text-default: #b8b8b8;
+  --channels-default: #b8b8b8;
+  --tab-label-text-default: #9a9a9a;
+  --tab-label-text-focused: #ffffff;
+  --mention-foreground: #ffffff;
+  --mention-background: #333333;
+
+  /* Rows */
+  --interactive-background-hover: #ffffff14;
+  --interactive-background-active: #ffffff26;
+  --interactive-background-selected: #ffffff1f;
+  --interactive-accent-background-default: #ffffff14;
+  --interactive-accent-background-hover: #262626;
+  --interactive-accent-background-active: #333333;
+  --interactive-accent-background-selected: #333333;
+  --interactive-text-default: #b8b8b8;
+  --interactive-text-hover: #ffffff;
+  --interactive-text-active: #ffffff;
+  --interactive-icon-default: #b8b8b8;
+  --interactive-icon-hover: #ffffff;
+  --interactive-icon-active: #ffffff;
+  --message-background-hover: #ffffff0a;
+  --message-mentioned-background-default: #ffffff12;
+  --message-mentioned-background-hover: #ffffff1a;
+  --message-highlight-background-default: #1a1a1a;
+  --message-highlight-background-hover: #262626;
+
+  /* Main buttons: black on white */
+  --control-primary-background-default: #ffffff;
+  --control-primary-background-hover: #d9d9d9;
+  --control-primary-background-active: #b0b0b0;
+  --control-primary-border-default: #ffffff;
+  --control-primary-border-hover: #d9d9d9;
+  --control-primary-border-active: #b0b0b0;
+  --control-primary-text-default: #000000;
+  --control-primary-text-hover: #000000;
+  --control-primary-text-active: #000000;
+  --control-primary-icon-default: #000000;
+  --control-primary-icon-hover: #000000;
+  --control-primary-icon-active: #000000;
+
+  /* Other buttons */
+  --control-secondary-background-default: #0f0f0f;
+  --control-secondary-background-hover: #1f1f1f;
+  --control-secondary-background-active: #333333;
+  --control-secondary-border-default: #262626;
+  --control-secondary-border-hover: #262626;
+  --control-secondary-border-active: #333333;
+  --control-icon-only-background-hover: #1a1a1a;
+  --control-icon-only-background-active: #262626;
+  --control-icon-only-icon-default: #b8b8b8;
+  --control-icon-only-icon-hover: #ffffff;
+  --control-icon-only-icon-active: #ffffff;
+
+  /* Fields, switches, checkboxes, sliders */
+  --input-background-default: #0a0a0a;
+  --input-background-active: #0a0a0a;
+  --input-border-default: #262626;
+  --input-border-hover: #333333;
+  --input-border-active: #7a7a7a;
+  --input-text-default: #ffffff;
+  --input-placeholder-text-default: #9a9a9a;
+  --switch-background-default: #262626;
+  --switch-background-hover: #333333;
+  --switch-background-selected-default: #ffffff;
+  --switch-background-selected-hover: #d9d9d9;
+  --switch-border-default: #333333;
+  --switch-border-hover: #333333;
+  --switch-border-selected-default: #ffffff;
+  --switch-border-selected-hover: #d9d9d9;
+  --switch-thumb-background-default: #7a7a7a;
+  --switch-thumb-background-selected-default: #000000;
+  --switch-thumb-icon-default: #000000;
+  --switch-thumb-icon-active: #ffffff;
+  --checkbox-background-default: #0a0a0a;
+  --checkbox-background-hover: #1a1a1a;
+  --checkbox-background-selected-default: #ffffff;
+  --checkbox-background-selected-hover: #d9d9d9;
+  --checkbox-border-default: #333333;
+  --checkbox-border-hover: #7a7a7a;
+  --checkbox-border-selected-default: #ffffff;
+  --checkbox-border-selected-hover: #d9d9d9;
+  --checkbox-icon-active: #000000;
+  --radio-background-default: #0a0a0a;
+  --radio-background-hover: #1a1a1a;
+  --radio-background-selected-default: #ffffff;
+  --radio-background-selected-hover: #d9d9d9;
+  --radio-border-default: #333333;
+  --radio-border-hover: #7a7a7a;
+  --radio-border-selected-default: #ffffff;
+  --radio-border-selected-hover: #d9d9d9;
+  --radio-foreground-active: #000000;
+  --radio-thumb-background-active: #000000;
+  --slider-track-background: #262626;
+  --slider-indicator-background: #ffffff;
+  --scrollbar-thin-thumb: #262626;
+  --scrollbar-thin-track: #00000000;
+  --scrollbar-auto-thumb: #262626;
+  --scrollbar-auto-track: #00000000;
+  --spoiler-hidden-background: #262626;
+  --spoiler-hidden-background-hover: #333333;
+  --spoiler-revealed-background: #141414;
+
+  /* Red only where something wants attention. Online, idle and speaking keep Discord's colors. */
+  --badge-notification-background: #ff4d4d;
+  --badge-notification-text: #000000;
+  --text-feedback-critical: #ff4d4d;
+  --icon-feedback-critical: #ff4d4d;
+  --border-feedback-critical: #ff4d4d;
+  --icon-voice-muted: #ff4d4d;
+  --chat-new-message-border: #ff4d4d;
+  --chat-new-message-text: #000000;
+}
+
+/* Glass panels with gaps between them, like the bar's islands. Layout based on Midnight for Phoenix,
+   https://github.com/refact0r/midnight-discord, Copyright (c) 2025 refact0r, MIT license.
+   Discord's element names can change with an update: if the layout breaks, delete from here to
+   "Background" and the rest keeps working. */
+:root { --glass: #0000008c; --line: #ffffff14; }
+
+#workspace, #friends-main, #friends-main > div:nth-child(2), #thread-pane { background: transparent; }
+#title-bar { background: transparent; border-width: 0; }
+
+#rail-nav > #rail, #user-panels, #chat-pane, #forum-page, #thread-header, #member-list-aside,
+#friends-tab-panel, #friends-active-now, #dm-profile-aside, #channel-header {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: clip;
+}
+
+/* 12px around and between the panels. Discord's own frame line would show in the gaps. */
+#app-body { padding-left: 12px; padding-right: 12px; padding-bottom: 12px; }
+#app-body > ::box { border-width: 0; }
+
+/* Server rail: 64px rows, 12px around the icons */
+#rail-nav { width: 66px; padding-top: 1px; padding-bottom: 32.25px; }   /* ends above the username */
+#rail-nav > #rail { padding-top: 12px; }
+#rail-list > div, #rail-list > div > div:not([id]) { max-width: 64px; }
+#home, #guild, #folder, #rail-add, #rail-discover { width: 64px; }
+#folder-items { left: 4px; border-width: 0; background: transparent; }   /* no fill, so the rail is one color */
+#rail-nav > div:nth-child(4) { display: none; }                                  /* fade at the bottom */
+#rail-nav > div:nth-child(3) { top: 16px; bottom: 48px; right: 3px; }            /* scrollbar */
+
+/* Channel list. Its slot runs on behind the username, so the panel is drawn in two parts that end with
+   the list: the header (an added box) and the list's own box. 5px left makes the gap to the rail,
+   16px right lines its edge up with the username. */
+#sidebar-nav { position: absolute; top: 0; bottom: 15.25px; left: 5px; right: 16px; width: auto; height: auto; background: transparent; border-width: 0; }
+#sidebar-nav::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 48px; background: var(--glass); border: 1px solid var(--line); border-bottom-width: 0; border-radius: 16px 16px 0 0; }
+#sidebar-nav > #channels { margin-left: 0; margin-right: 0; }
+#sidebar-nav > #channels > div { background: var(--glass); border: 1px solid var(--line); border-top-width: 0; border-radius: 0 0 16px 16px; overflow: clip; }
+
+/* Username and call controls: a panel like the others, under both lists */
+#user-panels { left: -8px; bottom: -8px; }
+#user-panels > div:not(#account-row) { border-width: 0; }
+
+/* Content. The gap between header and chat comes from their column. */
+#app-body > div > div:not([id]) { background: transparent; border-width: 0; margin-top: 1px; }
+#app-body > div > div:not([id]) > div:not([id]):nth-child(1) { background: transparent; gap: 12px; }
+#side-panel-dm-profile { margin-left: 12px; }
+#member-list-aside { width: auto; margin-left: 11px; }
+#forum-page { position: absolute; top: -1px; bottom: 0; left: 0; right: 0; width: auto; height: auto; }
+#app-body > div > div > div > div:not([id]) > div:not([id]):nth-child(2) { background: transparent; padding: 0 0 0 4px; border-width: 0; }
+#thread-pane { gap: 12px; }
+#composer-area > div:not([id]):not(:nth-child(3)), #composer-area > div:not([id]):not(:nth-child(3)) > div:nth-child(2) { border-radius: 12px; }
+
+/* Friends page */
+#friends-main { gap: 12px; }
+#friends-main > div:nth-child(1), #friends-main > div:nth-child(1) > div { border-width: 0; }
+#friends-main > div:nth-child(1) { background: var(--glass); border-radius: 16px; }
+#friends-active-now { margin-left: 12px; }
+
+/* New messages bar: floats, its square top corners would poke out of the rounded chat */
+#new-messages-bar-controls { top: 8px; }
+#new-messages-bar-controls::box { background: #ff4d4d; border-radius: 8px; }
+#mark-as-read:hover { background: #d93636; }
+
+/* Background, drawn by the shader-background plugin: the dictation overlay's dot matrix and two waves
+   over the wallpaper. Waves grow with Discord's sound, dots light up around the mouse, and a faint
+   ring spreads from the middle when a message arrives. */
+@shader background {
+  const PITCH = 7.0;
+
+  @fragment
+  fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
+    let s = max(sunbird.scale, 0.01);
+    let px = pos.xy / s;
+    let size = sunbird.resolution / s;
+    let c = (floor(px / PITCH) + 0.5) * PITCH;      // middle of this dot
+    let x = c.x / size.x * 2.0 - 1.0;
+    let t = sunbird.time * sunbird.param.speed;
+
+    let loud = clamp(max(sunbird.audio.x, sunbird.audio.w), 0.0, 1.0);
+    let amp = size.y * (0.07 + 0.13 * loud) * (1.0 - 0.5 * pow(abs(x), 2.5));
+    let a = sin(x * 5.0 - t * 0.45) * (0.85 + 0.15 * sin(x * 3.0 + t * 0.3));
+    let b = -sin(x * 4.3 - t * 0.38 + 0.5) * 0.85;
+    let mid = size.y * 0.74;
+    let da = abs(c.y - mid - a * amp) / PITCH;
+    let db = abs(c.y - mid - b * amp) / PITCH;
+    let line = max(exp(-da * da * 0.5), exp(-db * db * 0.5) * 0.8);
+    let haze = exp(-min(da, db) * 0.22);
+    let wave = (line * 0.42 + haze * 0.12) * (1.0 + 0.8 * loud) * sunbird.param.waves;
+
+    let m = distance(c, sunbird.mouse / s) / 150.0;
+    let glow = exp(-m * m * 2.5) * 0.22 * sunbird.focused;
+    let age = clamp(sunbird.message, 0.0, 60.0);
+    let ring = exp(-abs(distance(c, size * 0.5) - age * 900.0) / 40.0) * exp(-age * 1.6) * 0.3;
+
+    let light = wave + (0.055 + glow + ring) * sunbird.param.dots;
+    let d = distance(px, c);
+    let spot = (1.0 - smoothstep(0.9, 1.7, d)) * clamp(light, 0.0, 0.7);
+
+    // White dots over a black tint, the wallpaper shows through the rest
+    let alpha = spot + clamp(sunbird.param.tint, 0.0, 1.0) * (1.0 - spot);
+    return vec4f(vec3f(spot / max(alpha, 0.001)), alpha);
+  }
+}

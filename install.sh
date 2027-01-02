@@ -51,6 +51,11 @@ if command -v fooyin >/dev/null; then
     python3 scripts/fooyin.py || true
 fi
 
+SUNBIRD="$DATA/discord-phoenix/sunbird"
+if [ -d "$SUNBIRD" ]; then
+    put config/discord-phoenix/amoled.theme.css "$SUNBIRD/themes/amoled.theme.css"
+fi
+
 OSH_DIR=${OSH:-$HOME/.oh-my-bash}
 if [ -d "$OSH_DIR" ] && [ -f "$HOME/.bashrc" ]; then
     put config/oh-my-bash/amoled.theme.sh "${OSH_CUSTOM:-$OSH_DIR/custom}/themes/amoled/amoled.theme.sh"

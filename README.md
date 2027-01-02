@@ -68,11 +68,30 @@ sudo pacman -S fooyin
 
 Each folder, with its subfolders, becomes a playlist that updates itself when files are added or deleted. Run it again to add more folders. Without folders it only applies the theme.
 
+## Discord
+
+![Discord](screenshots/discord.png)
+
+Glass panels over your wallpaper, with the dictation overlay's dots and waves moving behind them. Names and messages are covered in the picture.
+
+![Waves](screenshots/discord-waves.gif)
+
+For Discord Phoenix with [Sunbird](https://sunbird.tools). `install.sh` copies the theme if Sunbird is already installed. Or do it yourself:
+
+```sh
+mkdir -p ~/.local/share/discord-phoenix/sunbird/themes
+cp config/discord-phoenix/amoled.theme.css ~/.local/share/discord-phoenix/sunbird/themes/
+```
+
+Turn on the shader-background plugin, then pick Amoled in Settings > Sunbird > Themes. The gear next to it sets the window tint, dots, waves and speed.
+
+The panel layout is based on [Midnight](https://github.com/refact0r/midnight-discord).
+
 ## Notes
 
 - Colors, font and monitor: `~/.config/quickshell/Theme.qml`
 - Look of the drop preview when dragging tiled windows: `~/.config/picom/i3-drag.glsl`
-- Themed: Quickshell, i3, picom, rofi, alacritty, btop, fastfetch, onefetch, Mousepad, fooyin, GTK and Qt apps
+- Themed: Quickshell, i3, picom, rofi, alacritty, btop, fastfetch, onefetch, Mousepad, fooyin, Discord, GTK and Qt apps
 - For Qt apps, add `export QT_QPA_PLATFORMTHEME=qt6ct` to `~/.xprofile` or `~/.xinitrc`
 - GPU stats in the dashboard need an NVIDIA card
 - The tray shows only modern tray icons. For the network icon, start `nm-applet --indicator`
@@ -81,4 +100,4 @@ Each folder, with its subfolders, becomes a playlist that updates itself when fi
 
 ## License
 
-MIT. The voxtype patch is based on voxtype, also MIT.
+MIT. The voxtype patch is based on voxtype and the Discord panel layout on Midnight, both also MIT.
